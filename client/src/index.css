@@ -1,14 +1,22 @@
+/* Remove default margin and padding from body */
 body {
   margin: 0;
   padding: 0;
+
+  /* Use system font stack for better performance and native look */
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
     "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
     sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+
+  /* Smooth font rendering on Mac and Windows */
+  -webkit-font-smoothing: antialiased; /* for WebKit browsers (Chrome, Safari) */
+  -moz-osx-font-smoothing: grayscale; /* for Firefox on Mac */
+
+  /* Base font size for whole app */
   font-size: 16px;
 }
 
+/* Style for inline <code> blocks */
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
     monospace;

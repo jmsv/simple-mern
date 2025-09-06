@@ -1,51 +1,60 @@
+/* Main App container */
 .App {
-  max-width: 600px;
-  margin: auto;
-  margin-top: 2em;
-  padding: 1em;
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px 0px rgba(0, 0, 0, 0.1);
+  max-width: 600px;                 /* Limit width of app */
+  margin: auto;                     /* Center horizontally */
+  margin-top: 2em;                  /* Space from top */
+  padding: 1em;                     /* Inner spacing */
+  background: white;                /* White background */
+  border: 1px solid #ddd;           /* Light gray border */
+  border-radius: 8px;               /* Rounded corners */
+  box-shadow: 0 4px 8px 0px rgba(0, 0, 0, 0.1); /* Subtle shadow */
 }
 
+/* Title styles */
 h1 {
-  font-weight: normal;
-  margin: 0;
+  font-weight: normal; /* Not bold */
+  margin: 0;           /* Remove default spacing */
 }
 
+/* Task list styles */
 .tasks {
-  list-style: none;
-  padding: 0;
+  list-style: none; /* Remove bullet points */
+  padding: 0;       /* Remove default list padding */
 }
 
+/* Completed task style */
 .done {
-  text-decoration: line-through;
-  opacity: 0.5;
+  text-decoration: line-through; /* Strike-through text */
+  opacity: 0.5;                  /* Make it look faded */
 }
 
+/* Input fields (text + submit button) */
 input[type="text"],
 input[type="submit"] {
-  font-size: 0.9em;
-  padding: 4px 8px;
+  font-size: 0.9em;    /* Slightly smaller font */
+  padding: 4px 8px;    /* Inner spacing */
 }
 
+/* Task label (checkbox + title + delete button) */
 label {
-  vertical-align: top;
+  vertical-align: top; /* Align with checkbox nicely */
 }
 
+/* Delete button (SVG icon) */
 .delete-button {
   padding-top: 4px;
-  margin-left: 8px;
-  cursor: pointer;
-  opacity: 0.3;
-  visibility: hidden;
+  margin-left: 8px;    /* Space after task text */
+  cursor: pointer;     /* Show pointer on hover */
+  opacity: 0.3;        /* Light/faded by default */
+  visibility: hidden;  /* Hidden until hover */
 }
 
+/* Show delete button only when task row is hovered */
 li:hover .delete-button {
   visibility: visible;
 }
 
+/* Darken delete button on hover */
 .delete-button:hover {
   opacity: 0.6;
 }
