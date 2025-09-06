@@ -1,35 +1,48 @@
 import React from 'react';
 
+// TaskList component
+// Props:
+// - tasks: Array of task objects (fetched from backend)
+// - updateTasks: Function to refresh tasks after add/delete/update
 const TaskList = ({ tasks, updateTasks }) => {
-  const clickDeleteTask = (event, task) => {
-    event.preventDefault();
 
+  // Function to delete a task
+  const clickDeleteTask = (event, task) => {
+    event.preventDefault(); // Prevent default link/submit behavior
+
+    // Call backend API to delete task by ID
     fetch(`/api/tasks/delete/${task._id}`, {
       method: 'delete',
     })
-      .then(res => res.json())
-      .then(() => updateTasks());
+      .then(res => res.json())   // Parse response
+      .then(() => updateTasks()); // Refresh task list after deletion
   };
 
+  // Function to toggle task "done" status
   const toggleDone = task => {
+    // Call backend API to update "done" field (true/false)
     fetch(`/api/tasks/update/${task._id}`, {
       method: 'post',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ done: !task.done }),
-    }).then(() => updateTasks());
+      body: JSON.stringify({ done: !task.done }), // Toggle current state
+    }).then(() => updateTasks()); // Refresh tasks after update
   };
 
   return (
     <ul className="tasks">
+      {/* Loop through tasks and render each one */}
       {tasks.map(task => (
         <li key={task._id}>
           <label className={task.done ? 'done' : ''}>
+            {/* Checkbox to mark task as done/undone */}
             <input
               type="checkbox"
               checked={task.done}
               onChange={() => toggleDone(task)}
             />{' '}
             {task.title}
+
+            {/* Delete button (SVG icon) */}
             <svg
               onClick={event => clickDeleteTask(event, task)}
               className="delete-button"
